@@ -10,7 +10,15 @@ def create_access_token(data: dict, expires_delta: int = None):
 
 def decode_access_token(token: str):
     try:
-        payload = jwt.decode(token, settings.JWT_SECRET, algorithms=[settings.JWT_ALGORITHM])
+        payload = jwt.decode(
+            token,
+            settings.JWT_SECRET,
+            algorithms=[settings.JWT_ALGORITHM]
+        )
+        print("Decoded JWT:", payload)   # 👈 Debug
+        if "sub" in payload:
+            payload["sub"] = int(payload["sub"])
         return payload
-    except JWTError:
+    except JWTError as e:
+        print("JWT decode error:", e)   # 👈 Debug
         return None
