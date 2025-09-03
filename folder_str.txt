@@ -62,3 +62,36 @@ org-notes-todos/
       │  └─ Todos.jsx
       └─ routes/
          └─ AppRouter.jsx   # react-router with protected routes
+
+
+frontend/
+├── src/
+│   ├── api/
+│   │   ├── client.js
+│   │   ├── auth.js
+│   │   ├── notes.js
+│   │   ├── todos.js
+│   │   ├── orgs.js
+│   │   └── joinRequests.js
+│   │
+│   ├── components/
+│   │   ├── LoginForm.jsx
+│   │   ├── SignupForm.jsx
+│   │   ├── Notes.jsx
+│   │   ├── Todos.jsx
+│   │   ├── Orgs.jsx
+│   │   └── JoinRequests.jsx
+│   │
+│   ├── pages/
+│   │   ├── Dashboard.jsx
+│   │   ├── AdminPanel.jsx
+│   │   └── Home.jsx
+│   │
+│   ├── hooks/
+│   │   └── useAuth.js
+│   │
+│   ├── App.jsx
+│   ├── main.jsx
+│   └── index.css
+│
+├── package.json

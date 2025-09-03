@@ -1,16 +1,27 @@
 from pydantic import BaseModel
+from datetime import datetime
+from typing import Optional
 
 class TodoBase(BaseModel):
-    text: str
-    done: bool = False
+    title: str
+    content: str
+    due_date: Optional[datetime] = None
+    status: str = "not started"   # "not started", "working", "completed"
+    assigned_to: Optional[int] = None   # None = assigned to all
 
-class TodoCreate(TodoBase): pass
+class TodoCreate(TodoBase):
+    org_id: int
+
 class TodoUpdate(BaseModel):
-    text: str | None = None
-    done: bool | None = None
+    title: Optional[str] = None
+    content: Optional[str] = None
+    due_date: Optional[datetime] = None
+    status: Optional[str] = None
+    assigned_to: Optional[int] = None
 
 class TodoOut(TodoBase):
     id: int
-    organization_id: int
+    org_id: int
+    created_by: int
     class Config:
         from_attributes = True

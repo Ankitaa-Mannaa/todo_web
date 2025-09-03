@@ -30,12 +30,16 @@ def create_org(
     if payload["role"] != "ADMIN":
         raise HTTPException(status_code=403, detail="Only admins can create orgs")
 
-    org_obj = models.organization.Organization(name=org.name)
+    org_obj = models.organization.Organization(name=org.name, created_by=payload["sub"])
     db.add(org_obj)
     db.commit()
     db.refresh(org_obj)
     return org_obj
 
 @router.get("/", response_model=list[schemas.organization.OrganizationOut])
-def list_orgs(db: Session = Depends(get_db)):
-    return db.query(models.organization.Organization).all()
+def list_orgs(payload: dict = Depends(get_current_payload), db: Session = Depends(get_db)):
+    if payload["role"] == "ADMIN":
+        return db.query(models.organization.Organization).filter_by(created_by=payload["sub"]).all()
+    else:  # MEMBER
+        return db.query(models.organization.Organization).all()
+

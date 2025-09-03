@@ -16,5 +16,5 @@ class JoinRequest(Base):
     org_id = Column(Integer, ForeignKey("organizations.id"), nullable=False)
     status = Column(Enum(RequestStatus), default=RequestStatus.PENDING)
 
-    user = relationship("User", back_populates="requests")
-    organization = relationship("Organization", back_populates="requests")
+    user = relationship("User", back_populates="join_requests")
+    organization = relationship("Organization", back_populates="join_requests")

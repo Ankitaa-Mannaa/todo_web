@@ -24,18 +24,12 @@ def signup(user: schemas.user.UserCreate, db: Session = Depends(get_db)):
     if existing_user:
         raise HTTPException(status_code=400, detail="Email already registered")
 
-    org = db.query(models.organization.Organization).filter_by(name=user.org_name).first()
-    if not org:
-        org = models.organization.Organization(name=user.org_name)
-        db.add(org)
-        db.commit()
-        db.refresh(org)
-
     db_user = models.user.User(
         username=user.username,
         email=user.email,
         hashed_password=hash_password(user.password),
-        role=user.role
+        role=user.role,   # role comes from request
+        org_id=None       # no org at signup
     )
     db.add(db_user)
 
@@ -54,5 +48,10 @@ def login(form_data: OAuth2PasswordRequestForm = Depends(), db: Session = Depend
     if not user or not verify_password(form_data.password, user.hashed_password):
         raise HTTPException(status_code=401, detail="Invalid credentials")
 
-    token = create_access_token({"sub": str(user.id), "role": user.role.value, "org_id": user.org_id})
+    token = create_access_token(
+        {
+            "sub": str(user.id),
+            "role": user.role.value,
+        }
+    )
     return {"access_token": token, "token_type": "bearer"}

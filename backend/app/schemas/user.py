@@ -1,5 +1,6 @@
 from pydantic import BaseModel, EmailStr
 from enum import Enum
+from typing import Optional
 
 class Role(str, Enum):
     ADMIN = "ADMIN"
@@ -16,7 +17,7 @@ class UserCreate(UserBase):
 class UserOut(UserBase):
     id: int
     role: Role
-    org_id: int   
+    org_id: Optional[int]  
 
     class Config:
         from_attributes = True   

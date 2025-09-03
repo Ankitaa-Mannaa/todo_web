@@ -19,7 +19,8 @@ def get_current_user(token: str = Depends(oauth2_scheme), db: Session = Depends(
     payload = decode_access_token(token)
     if not payload:
         raise HTTPException(status_code=401, detail="Invalid token")
-    return db.query(models.user.User).get(int(payload["sub"]))
+    return db.query(models.user.User).get(payload["sub"])
+
 
 @router.get("/me", response_model=schemas.user.UserOut)
 def me(current_user: models.user.User = Depends(get_current_user)):

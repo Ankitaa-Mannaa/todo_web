@@ -10,7 +10,7 @@ BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.append(BASE_DIR)
 
 from app.db.session import Base  # your declarative base
-from app.models import user, organization, note, todo  # import models so metadata is registered
+from app.models import user, organization, note, todo, join_request
 from app.core.config import settings
 
 # Alembic Config object
