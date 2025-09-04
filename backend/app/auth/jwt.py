@@ -15,10 +15,10 @@ def decode_access_token(token: str):
             settings.JWT_SECRET,
             algorithms=[settings.JWT_ALGORITHM]
         )
-        print("Decoded JWT:", payload)   # 👈 Debug
+        print("Decoded JWT:", payload)   
         if "sub" in payload:
             payload["sub"] = int(payload["sub"])
         return payload
     except JWTError as e:
-        print("JWT decode error:", e)   # 👈 Debug
+        print("JWT decode error:", e)   
         return None

@@ -28,6 +28,8 @@ export default function LoginForm({ onLogin }) {
       const res = await loginApi(username, password);
       const payload = decodeJwt(res.access_token);
 
+      console.log("Decoded JWT:", payload);
+
       if (!payload || !payload.role) {
         alert("Could not decode token, login succeeded but role missing.");
         return;

@@ -10,7 +10,7 @@ ICS_URL = "https://calendar.google.com/calendar/ical/en.indian%23holiday%40group
 
 @router.get("/events")
 def get_calendar_events(year: int = datetime.now().year):
-    """
+    """ 
     Fetch Google Calendar ICS feed and return JSON events for the given year.
     Default = current year.
     """
@@ -30,13 +30,14 @@ def get_calendar_events(year: int = datetime.now().year):
 
                 # filter by year
                 if isinstance(start, datetime) and start.year == year:
+                    # always return UTC midnight timestamp
                     events.append({
-                        "date": start.date().isoformat(),
+                        "date": start.strftime("%Y-%m-%dT00:00:00Z"),
                         "summary": summary
                     })
                 elif hasattr(start, "year") and start.year == year:
                     events.append({
-                        "date": start.isoformat(),
+                        "date": start.strftime("%Y-%m-%dT00:00:00Z"),
                         "summary": summary
                     })
         return {"events": events}
