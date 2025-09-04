@@ -83,6 +83,7 @@ export default function SignupForm() {
         {/* Role selection */}
         <select
           name="role"
+          value={form.role}   
           onChange={handleChange}
           className="border border-gray-300 rounded-full w-full p-3 focus:ring-2 focus:ring-green-500 outline-none"
         >

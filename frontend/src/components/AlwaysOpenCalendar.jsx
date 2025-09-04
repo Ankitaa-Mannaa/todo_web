@@ -1,8 +1,17 @@
 import { useMemo, useState, useEffect } from "react";
 
 function startOfDay(d) { const x = new Date(d); x.setHours(0,0,0,0); return x; }
-function isSameDay(a, b) { return a && b && startOfDay(a).getTime() === startOfDay(b).getTime(); }
-
+function isSameDay(a, b) {
+  if (!a || !b) return false;
+  const da = new Date(a);
+  const db = new Date(b);
+  return (
+    da.getFullYear() === db.getFullYear() &&
+    da.getMonth() === db.getMonth() &&
+    da.getDate() === db.getDate()
+  );
+}
+ 
 export default function AlwaysOpenCalendar() {
   const [cursor, setCursor] = useState(new Date(new Date().getFullYear(), new Date().getMonth(), 1));
   const [selected, setSelected] = useState(null);
@@ -40,7 +49,7 @@ export default function AlwaysOpenCalendar() {
   useEffect(() => {
     async function loadEvents() {
       try {
-        const res = await fetch(`http://localhost:8000/calendar/events?year=${today.getFullYear()}`);
+        const res = await fetch(`http://116.202.210.102:9000/calendar/events?year=${today.getFullYear()}`);
         const data = await res.json();
         setEvents(data.events || []);
       } catch (err) {
@@ -54,7 +63,7 @@ export default function AlwaysOpenCalendar() {
   const selectDate = (d) => setSelected(d);
 
   const shownDate = selected || today;
-  const dailyEvents = events.filter(ev => isSameDay(new Date(ev.date), shownDate));
+  const dailyEvents = events.filter(ev => isSameDay(ev.date, shownDate));
 
   return (
     <div className="space-y-4">

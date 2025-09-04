@@ -63,18 +63,18 @@ export default function LandingPage() {
           and boost productivity with role-based access control.
         </p>
         <div className="flex justify-center gap-4">
-          <Link
-            to="/signup"
-            className="inline-flex items-center gap-2 border-2 border-green-600 text-green-700 hover:bg-green-600 hover:text-white px-8 py-3 rounded-2xl font-bold transition text-lg"
-          >
-            Get Started
-          </Link>
           <button
             onClick={() => setShowPreview(!showPreview)}
             className="inline-flex items-center gap-2 border-2 border-green-600 text-green-700 hover:bg-green-600 hover:text-white px-8 py-3 rounded-2xl font-bold transition text-lg"
           >
             <Play size={18} /> Preview Platform
           </button>
+          <Link
+            to="/signup"
+            className="inline-flex items-center gap-2 border-2 border-green-600 text-green-700 hover:bg-green-600 hover:text-white px-8 py-3 rounded-2xl font-bold transition text-lg"
+          >
+            Get Started
+          </Link>
         </div>
       </section>
 
