@@ -2,6 +2,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-d
 import { useAuth } from "./hooks/useAuth";
 import LoginForm from "./components/LoginForm";
 import SignupForm from "./components/SignupForm";
+import LandingPage from "./pages/LandingPage";
 
 // Layouts
 import LayoutAdmin from "./pages/admin/LayoutAdmin";
@@ -27,6 +28,7 @@ function App() {
     <Router>
       <Routes>
         {/* Auth */}
+        <Route path="/" element={<LandingPage />} />
         <Route path="/login" element={<LoginForm onLogin={login} />} />
         <Route path="/signup" element={<SignupForm />} />
 
@@ -36,7 +38,7 @@ function App() {
             {/* Admin Layout */}
             {role === "ADMIN" && (
               <Route element={<LayoutAdmin />}>
-                <Route path="/" element={<AdminDashboard logout={logout} />} />
+                <Route path="/admin" element={<AdminDashboard logout={logout} />} />
                 <Route path="/notes" element={<NotesPage role={role} />} />
                 <Route path="/todos" element={<TodosPage role={role} />} />
                 <Route path="/organizations" element={<OrganizationsPage />} />
@@ -47,7 +49,7 @@ function App() {
             {/* Member Layout */}
             {role === "MEMBER" && (
               <Route element={<LayoutMember />}>
-                <Route path="/" element={<MemberDashboard logout={logout} />} />
+                <Route path="/member" element={<MemberDashboard logout={logout} />} />
                 <Route path="/member/organizations" element={<MemberOrganizationsPage />} />
                 <Route path="/member/notes" element={<MemberNotesPage />} />
                 <Route path="/member/todos" element={<MemberTodosPage />} />

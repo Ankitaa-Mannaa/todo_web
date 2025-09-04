@@ -1,36 +1,104 @@
-import { Link, Outlet } from "react-router-dom";
+import { Link, Outlet, useNavigate } from "react-router-dom";
 import { Home, FileText, CheckSquare, Building2, UserPlus, LogOut } from "lucide-react";
-import { useAuth } from "../../hooks/useAuth";
+import { useAuth } from "../../hooks/useAuth"; 
+import bgImage from "../../assets/image.png";
+import AlwaysOpenCalendar from "../../components/AlwaysOpenCalendar";
 
 export default function LayoutAdmin() {
   const { logout } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    logout();                           
+    navigate("/login", { replace: true }); 
+  };
 
   return (
-    <div className="flex min-h-screen">
+    <div
+          className="flex min-h-screen bg-cover bg-center relative"
+          style={{ backgroundImage: `url(${bgImage})` }}
+        >
       {/* Left Sidebar */}
-      <aside className="w-20 bg-slate-800 text-white flex flex-col items-center py-6 space-y-6 fixed left-0 top-0 bottom-0">
-        <Link to="/" className="hover:text-blue-400"><Home size={28} /></Link>
-        <Link to="/notes" className="hover:text-blue-400"><FileText size={28} /></Link>
-        <Link to="/todos" className="hover:text-blue-400"><CheckSquare size={28} /></Link>
-        <Link to="/organizations" className="hover:text-blue-400"><Building2 size={28} /></Link>
-        <Link to="/join-requests" className="hover:text-blue-400"><UserPlus size={28} /></Link>
-        <button onClick={logout} className="mt-auto hover:text-red-400"><LogOut size={28} /></button>
-      </aside>
+      <aside className="w-20 bg-white/10 backdrop-blur-md text-white border-r flex flex-col items-center py-6 space-y-6 fixed left-0 top-0 bottom-0 z-10">
+  {/* Home */}
+  <Link to="/admin" className="relative group">
+    <Home size={28} className="hover:text-green-500" />
+    <span className="absolute left-12 top-1/2 -translate-y-1/2 
+                     whitespace-nowrap bg-white text-black text-xs px-2 py-1 rounded-full 
+                     opacity-0 group-hover:opacity-100 transition">
+      Home
+    </span>
+  </Link>
+
+  {/* Notes */}
+  <Link to="/notes" className="relative group">
+    <FileText size={28} className="hover:text-green-500" />
+    <span className="absolute left-12 top-1/2 -translate-y-1/2 
+                     whitespace-nowrap bg-white text-black text-xs px-2 py-1 rounded-full 
+                     opacity-0 group-hover:opacity-100 transition">
+      Notes
+    </span>
+  </Link>
+
+  {/* Todos */}
+  <Link to="/todos" className="relative group">
+    <CheckSquare size={28} className="hover:text-green-500" />
+    <span className="absolute left-12 top-1/2 -translate-y-1/2 
+                     whitespace-nowrap bg-white text-black text-xs px-2 py-1 rounded-full 
+                     opacity-0 group-hover:opacity-100 transition">
+      Todos
+    </span>
+  </Link>
+
+  {/* Organizations */}
+  <Link to="/organizations" className="relative group">
+    <Building2 size={28} className="hover:text-green-500" />
+    <span className="absolute left-12 top-1/2 -translate-y-1/2 
+                     whitespace-nowrap bg-white text-black text-xs px-2 py-1 rounded-full 
+                     opacity-0 group-hover:opacity-100 transition">
+      Organizations
+    </span>
+  </Link>
+
+  {/* Join Requests */}
+  <Link to="/join-requests" className="relative group">
+    <UserPlus size={28} className="hover:text-green-500" />
+    <span className="absolute left-12 top-1/2 -translate-y-1/2 
+                     whitespace-nowrap bg-white text-black text-xs px-2 py-1 rounded-full 
+                     opacity-0 group-hover:opacity-100 transition">
+      Join Requests
+    </span>
+  </Link>
+
+  {/* Spacer */}
+  <div className="flex-1" />
+
+  {/* Logout */}
+  <button onClick={handleLogout} className="relative group mt-auto">
+    <LogOut size={28} className="hover:text-red-400" />
+    <span className="absolute left-12 top-1/2 -translate-y-1/2 
+                     whitespace-nowrap bg-white text-black text-xs px-2 py-1 rounded-full 
+                     opacity-0 group-hover:opacity-100 transition">
+      Logout
+    </span>
+  </button>
+</aside>
 
       {/* Center Content */}
       <main className="flex-1 ml-20 mr-64 bg-gray-50">
-        <Outlet /> {/* renders the actual page */}
+        <Outlet />
       </main>
 
       {/* Right Sidebar */}
-      <aside className="w-64 bg-white shadow-md border-l fixed right-0 top-0 bottom-0 p-4 flex flex-col">
-        <div className="flex-1">
-          <h2 className="text-lg font-semibold mb-4">Calendar</h2>
-          <input type="date" className="border p-2 rounded w-full" />
-        </div>
-        <div className="mt-auto space-y-2">
-          <button className="w-full bg-blue-500 text-white py-2 rounded">Previous</button>
-          <button className="w-full bg-blue-500 text-white py-2 rounded">Next</button>
+      <aside className="w-64 bg-white/10 backdrop-blur-md shadow-md border-l fixed right-0 top-0 bottom-0 p-4 flex flex-col z-10">
+        <div className="flex-1 overflow-y-auto">
+          <h2 className="text-lg font-semibold mb-4 text-white">Calendar</h2>
+      
+          <AlwaysOpenCalendar
+            onChange={(d) => {
+              console.log("Selected date:", d);
+            }}
+          />
         </div>
       </aside>
     </div>

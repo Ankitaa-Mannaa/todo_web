@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.api.routes import auth, users, notes, todos, join_requests, organizations
+from app.api.routes import calendar_routes
 
 app = FastAPI(title="Org Notes & Todos")
 
@@ -23,3 +24,4 @@ app.include_router(notes.router, prefix="/notes", tags=["notes"])
 app.include_router(todos.router, prefix="/todos", tags=["todos"])
 app.include_router(join_requests.router, prefix="/join-requests", tags=["join-requests"])
 app.include_router(organizations.router, prefix="/organizations", tags=["organizations"])
+app.include_router(calendar_routes.router)
