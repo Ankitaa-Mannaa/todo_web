@@ -39,10 +39,10 @@ function App() {
             {role === "ADMIN" && (
               <Route element={<LayoutAdmin />}>
                 <Route path="/admin" element={<AdminDashboard logout={logout} />} />
-                <Route path="/notes" element={<NotesPage role={role} />} />
-                <Route path="/todos" element={<TodosPage role={role} />} />
-                <Route path="/organizations" element={<OrganizationsPage />} />
-                <Route path="/join-requests" element={<JoinRequestsPage />} />
+                <Route path="/admin/notes" element={<NotesPage role={role} />} />
+                <Route path="/admin/todos" element={<TodosPage role={role} />} />
+                <Route path="/admin/organizations" element={<OrganizationsPage />} />
+                <Route path="/admin/join-requests" element={<JoinRequestsPage />} />
               </Route>
             )}
 

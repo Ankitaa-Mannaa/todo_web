@@ -14,7 +14,7 @@ export default function AdminDashboard() {
     {
       title: "Notes",
       description: "Manage and organize your notes",
-      path: "/notes",
+      path: "/admin/notes",
       icon: FileText,
       color: "from-green-500 to-green-600",
       hoverColor: "hover:from-green-700 hover:to-green-800"
@@ -22,7 +22,7 @@ export default function AdminDashboard() {
     {
       title: "Todos",
       description: "Track tasks and productivity",
-      path: "/todos",
+      path: "/admin/todos",
       icon: CheckSquare,
       color: "from-emerald-500 to-emerald-600",
       hoverColor: "hover:from-emerald-700 hover:to-emerald-800"
@@ -30,7 +30,7 @@ export default function AdminDashboard() {
     {
       title: "Organizations",
       description: "Manage organizational structure",
-      path: "/organizations",
+      path: "/admin/organizations",
       icon: Building2,
       color: "from-emerald-500 to-emerald-600",
       hoverColor: "hover:from-emarald-700 hover:to-emarald-800"
@@ -38,7 +38,7 @@ export default function AdminDashboard() {
     {
       title: "Join Requests",
       description: "Review and manage membership requests",
-      path: "/join-requests",
+      path: "/admin/join-requests",
       icon: UserPlus,
       color: "from-green-500 to-green-600",
       hoverColor: "hover:from-green-700 hover:to-green-800"
